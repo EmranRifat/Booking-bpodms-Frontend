@@ -1,0 +1,26 @@
+const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ2NjM1MjY4LCJpYXQiOjE3NDY2MDUyNjgsImp0aSI6IjkzYjQyNWVlM2Q2ZTQzYmNhMmU2MDliMjBiYWVjODhlIiwidXVpZCI6Ijc5YjA5MmYxLTkzODYtNDUyMS1hYmNhLWM5MzU2NmIxNThkMCIsIm5vbmNlIjoxOSwiYXZhdGFyIjoiIiwidXNlcm5hbWUiOiJCb29raW5nIEFkbWluIiwibGVnYWxfbmFtZSI6IkVtcmFuIEhhc2FuIFJpZmF0IiwicGhvbmUiOiIrODgwMTY4MTgxODcyMCIsInBob25lX3ZlcmlmaWVkIjp0cnVlLCJlbWFpbCI6bnVsbCwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJjcmVhdGVkX2J5IjpudWxsLCJhcHByb3ZlZF9ieSI6bnVsbCwicGVybWlzc2lvbnMiOlsic3Vic2NyaWJlLmJvb2tpbmctY3VzdG9tZXIiLCJzdWJzY3JpYmUuc2VsZi1ub3RpZmljYXRpb24iLCJib29raW5nLmFkbWluLmNhbi1kby1ldmVyeS10aGluZyJdfQ.Wo7cFJWXpXanAnzing-ZEv3YMpNL5x_DoHIhKer2rsb2DwIThWiKD_-Y4O1KbdjExiUUw9abAwGXhfCtrxZMT1a0gHA0ciOkgbBVO8VcX51S-vmnBKoFpQ0OjzAv4hhHaHdT4jTVOK4_GptZwPFu_UYXIur2fi56-hsikJBDZrhH0iewvXy5dJVghE3L23b0x8_zRyeOT-79Ql0vgHH6dpiq59qdT4Um1YzLJ6jBhPMK8KcydaJ9dnYdLGUpukqJeIA1wCbf9f4TvWYQTJHGcYgVNE7JElKwxXjN7NYc4zmmALU3g57qA20GkSUbCpBVcZInnxU_kdS908wqcTSwl2J4rrPkfymLWJkGzK_8zBSyK2HOAcR6UD46JFamgoStMnV-CTJx6MtEjEW2vckcl0FLZaBADS0_y48uqBPVSW6jKOKRO0ykvys-PnYCNhDSNvQeL_majRogfODKz5N-chT0fnR1J2RsBpG_xXVEdqfEuWtvsr70ylpxDV3JoyLTXmrnl2Hf-uo59MgzrzOVJxJ0WW-Vo1J8DvvTkBh-whey2Bl5-wr61l8SICZWgmcrmMDmzJIxSb3y7CDyFHky152hbzUeiF6nT8AjR2lpNQQqfr-uHpqAIicF3M9K6V6ScMzsMuUQfeUiei5h3f1tgIaHgwMP_SrHL5Ryfr05AaQ'; // This is your JWT token
+
+const socket = new WebSocket("ws://192.168.1.18:8004/ws?channels=self-notification");
+
+// When the connection is opened
+socket.addEventListener('open', function (event) {
+    console.log('WebSocket connection established');
+
+// Send the token immediately after the connection is opened
+socket.send(JSON.stringify({ type: 'auth', token: token }));
+});
+
+// When a message is received
+socket.addEventListener('message', function (event) {
+    console.log('Notification received:', event.data);
+});
+
+// When the connection is closed
+socket.addEventListener('close', function (event) {
+    console.log('WebSocket connection closed');
+});
+
+// In case of an error
+socket.addEventListener('error', function (event) {
+    console.error('WebSocket error:', event);
+});

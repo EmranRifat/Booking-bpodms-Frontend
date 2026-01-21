@@ -1,0 +1,25 @@
+const token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzI5OTUzMzgyLCJpYXQiOjE3Mjk5MjMzODIsImp0aSI6IjU4YjQ3ODI5OWVhNjQ4YTBhMmI4ZmMwOWM4MmRjMGU1IiwidXVpZCI6ImUxNTVjYjIxLTVkYjYtNDY2Zi1hZjJhLWQ0ZjZhMTUxMzA1MSIsImF2YXRhciI6IiIsInVzZXJuYW1lIjoicGlja3VwLXRlc3QtdXNlciIsImxlZ2FsX25hbWUiOiJQaWNrdXAgVGVzdCBVc2VyIiwicGhvbmUiOiIrODgwMTkxMTExMTExMSIsInBob25lX3ZlcmlmaWVkIjpmYWxzZSwiZW1haWwiOiJwaWNrdXAudGVzdC51c2VyQGVrZGFrLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiY3JlYXRlZF9ieSI6eyJ1c2VybmFtZSI6IiIsInBob25lX251bWJlciI6IiIsImVtYWlsIjoiIiwiY3JlYXRlZF9ieSI6bnVsbCwibGVnYWxfbmFtZSI6IiJ9LCJhcHByb3ZlZF9ieSI6eyJ1c2VybmFtZSI6IiIsInBob25lX251bWJlciI6IiIsImVtYWlsIjoiIiwiY3JlYXRlZF9ieSI6bnVsbCwibGVnYWxfbmFtZSI6IiJ9LCJwZXJtaXNzaW9ucyI6WyJwaWNrdXAucGlja3VwLW1hbi5oYXMtZnVsbC1wZXJtaXQiLCJzdWJzY3JpYmUucGlja3VwLW9yZGVyIl19.g0_24dpChtCF9Kd_TJyGO43btz8Sj278wfHX154b4Do00uvb12waImAyrMj-2Fdf8AsYUhY6BpfCKjB_n8ythHjRBOjABxNioax9lKhN6qF-fk8dbxQTh8ZQpX9aRd-8fMXWI2dlcgGfPoIHC9s5RuuzgY46GIVmAe9KOhXMcYtBjrCVF65xuuPF00qaflfN2iLb87oc_7HBjjO6RXKGMPRs5cOJUJDPsvogkIEhJVnBP3UpcJmfP_IrNXsbwFhRrgQFiyLGSEW0OGgs7T1axN_6D-XBTSW_Wuo6xsnxB10KC-d3bqv16mhQivq5MktO13mO_WeK1TOad1LVGrn4tb3VwcP2EGqW-smU0BXBxtw7pjFN7hIpuLtd3CVUP109AK8QWar44Y9EdvWQmW0F5YF73ohu48VyblHBcKzF_iEUW7cJKVqRozsIcCvdgY3DQICE2XSLsxqgk7NyzbYWGLK7bwST11K0aaFvLLCuuUHiI3NUK__o_02bJ9m-Nru2_eG5sVm1frFrpt4EfYvgBNnNeGm43KX8Ch3ZirQT_Pzdu5XRh6XKNbCIVfz8ULtDgQZTjPYFjcnKgm_Dp4YzE8DwnzCZ1Z88f-3mHsEWkVlHLBgzXEwEbx6ZhgwYlSC9-Gd3pbS8fx2PfHFRdYjY0DJe7HaBjyFM3KJUaFj1zmU'; // This is your JWT token
+const socket = new WebSocket(`wss://ekdak.com/ekdak-notification-subscriber?channels=pickup-order`);
+
+// When the connection is opened
+socket.addEventListener('open', function (event) {
+    console.log('WebSocket connection established');
+
+    // Send the token immediately after the connection is opened
+    socket.send(JSON.stringify({ type: 'auth', token: token }));
+});
+
+// When a message is received
+socket.addEventListener('message', function (event) {
+    console.log('Notification received:', event.data);
+});
+
+// When the connection is closed
+socket.addEventListener('close', function (event) {
+    console.log('WebSocket connection closed');
+});
+
+// In case of an error
+socket.addEventListener('error', function (event) {
+    console.error('WebSocket error:', event);
+});
